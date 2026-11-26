@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils construction bois</title>
+<meta name="description" content="Outils gratuits pour les professionnels de la charpente et de la construction bois.">
+<style>
+  :root{
+    --bg:#f6f2ec; --card:#ffffff; --ink:#2b2420; --muted:#6b5f56; --line:#e2d8cc;
+    --wood:#8a5a2b; --wood-dark:#6d451f; --accent-bg:#f3e8da; --error:#b3261e; --ok:#2e7d32;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1c1916; --card:#262220; --ink:#f1ebe4; --muted:#b8aca1; --line:#3a332d;
+      --wood:#d19a5f; --wood-dark:#e0ad75; --accent-bg:#332a22; --error:#ff8a80; --ok:#81c784; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  header h1{font-size:1.7rem;line-height:1.2;margin:8px 0 8px}
+  header p{color:var(--muted);margin:0 0 24px}
+  .tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wood)}
+  .tools{display:grid;gap:12px;margin-bottom:24px}
+  @media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{position:relative;display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
+  .tool input{position:absolute;opacity:0;pointer-events:none}
+  .tool:has(input:checked){border-color:var(--wood);background:var(--accent-bg)}
+  .tool:has(input:focus-visible){outline:3px solid var(--wood);outline-offset:2px}
+  .tool h2{font-size:1.15rem;margin:0 0 4px}
+  .tool .sub{font-size:.85rem;color:var(--wood);font-weight:600;margin:0 0 8px}
+  .tool p{margin:0;font-size:.92rem;color:var(--muted)}
+  .tool .check{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+  .tool:has(input:checked) .check{border-color:var(--wood);background:var(--wood);box-shadow:inset 0 0 0 4px var(--card)}
+  form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 4px;font-size:1.1rem}
+  .card .hint{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+  .grid{display:grid;gap:14px}
+  @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  label.f{display:block;font-weight:600;font-size:.92rem}
+  label.f input{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  label.f input:focus{outline:2px solid var(--wood);border-color:var(--wood)}
+  .opt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.92rem}
+  .opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--wood);flex:none}
+  .hp{position:absolute;left:-9999px}
+  button{margin-top:18px;width:100%;padding:14px;font-family:inherit;font-weight:600;font-size:1.05rem;color:#fff;
+    background:var(--wood);border:0;border-radius:10px;cursor:pointer}
+  button:hover{background:var(--wood-dark)}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{margin-top:12px;font-size:.92rem;min-height:1.2em}
+  .msg.err{color:var(--error)} .msg.ok{color:var(--ok)}
+  .legal{margin-top:20px;font-size:.8rem;color:var(--muted)}
+  .legal a{color:inherit}
+  .back{display:none;margin-bottom:24px}
+  .back a{display:inline-block;margin:8px 8px 0 0;padding:10px 14px;border-radius:8px;background:var(--wood);color:#fff;text-decoration:none;font-weight:600}
+  .back button.link{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;font-size:.85rem;display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Outils gratuits · construction bois</span>
+    <h1>Deux outils de calcul pour les pros de la charpente</h1>
+    <p>Conçus par Jean Pineau, formateur en construction bois. Laissez vos coordonnées une seule fois, puis accédez librement à l'outil.</p>
+  </header>
+
+  <!-- Visiteur déjà inscrit sur cet appareil -->
+  <div class="card back" id="back">
+    <h3>Bon retour !</h3>
+    <p class="hint" style="margin:0">Vous êtes déjà inscrit sur cet appareil. Accès direct :</p>
+    <a href="https://toad35-framer.github.io/ombrage/">Ouvrir Ombrage</a>
+    <a href="https://toad35-framer.github.io/alti-vent/">Ouvrir Alti-Vent</a>
+    <button type="button" class="link" id="notme">Ce n'est pas moi, afficher le formulaire</button>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <h3>1. Choisissez votre outil</h3>
+    <p class="hint">Vous pourrez revenir utiliser l'autre ensuite.</p>
+    <div class="tools">
+      <label class="tool">
+        <input type="radio" name="logiciel" value="ombrage" checked>
+        <span class="check" aria-hidden="true"></span>
+        <h2>Ombrage</h2>
+        <p class="sub">Brise-soleil à lames</p>
+        <p>Course du soleil et ombre portée sur la fenêtre, heure par heure. Bilan été / hiver et alertes de durabilité selon le matériau (bois, alu, acier).</p>
+      </label>
+      <label class="tool">
+        <input type="radio" name="logiciel" value="alti-vent">
+        <span class="check" aria-hidden="true"></span>
+        <h2>Alti-Vent</h2>
+        <p class="sub">Vent et relief · NF EN 1991-1-4</p>
+        <p>Rosace orographique à partir du relief IGN : coefficient c₀(z) par direction de vent et proposition du cas Eurocode 1 (plat, colline, falaise…).</p>
+      </label>
+    </div>
+
+    <h3>2. Vos coordonnées</h3>
+    <p class="hint">Quatre champs, moins d'une minute.</p>
+    <div class="grid">
+      <label class="f">Nom et prénom
+        <input name="nom" autocomplete="name" required maxlength="100">
+      </label>
+      <label class="f">Entreprise
+        <input name="entreprise" autocomplete="organization" required maxlength="120">
+      </label>
+      <label class="f">E-mail professionnel
+        <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150">
+      </label>
+      <label class="f">Téléphone
+        <input name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+      </label>
+    </div>
+    <!-- Champ piège anti-robots : invisible pour les humains -->
+    <label class="hp" aria-hidden="true">Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label>
+
+    <label class="opt">
+      <input type="checkbox" name="consentement" required>
+      <span>J'accepte que mes coordonnées soient utilisées pour être recontacté au sujet des outils et des formations en construction bois. <strong>(obligatoire)</strong></span>
+    </label>
+    <label class="opt">
+      <input type="checkbox" name="newsletter">
+      <span>Je souhaite recevoir les nouveautés : mises à jour des outils, nouveaux logiciels, actualités de la formation. (facultatif)</span>
+    </label>
+
+    <button type="submit" id="go">Accéder à l'outil</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+    <p class="legal">
+      Vos données sont conservées par <span id="org">le centre de formation</span> uniquement pour vous recontacter. Elles ne sont ni vendues ni cédées.
+      Vous pouvez demander leur consultation ou leur suppression à tout moment en écrivant à <a id="contact" href="#">l'adresse de contact</a>.
+    </p>
+  </form>
+</div>
+
+<script>
+/* =========================================================
+   RÉGLAGES : les seules lignes à modifier
+   ========================================================= */
+const CONFIG = {
+  // Collez ici l'URL de l'application web Google Apps Script (étape 3 du guide)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzrzT5J2Q3AI9zpW-dErkqyxgx8YiFHLD60Ki7lNYYK3sz0dhbQQwb6Q4CJJK3vAEww/exec",
+  // Nom affiché dans la mention RGPD (ex. "le CFA de ...")
+  ORGANISME: "Centre de formation",
+  // E-mail pour les demandes de suppression des données
+  CONTACT_EMAIL: "charpente35@gmail.com",
+};
+const LOGICIELS = {
+  "ombrage":   "https://toad35-framer.github.io/ombrage/",
+  "alti-vent": "https://toad35-framer.github.io/alti-vent/",
+};
+/* ========================================================= */
+
+const $ = (s) => document.querySelector(s);
+const form = $("#form"), msg = $("#msg"), btn = $("#go");
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+
+$("#org").textContent = CONFIG.ORGANISME;
+$("#contact").textContent = CONFIG.CONTACT_EMAIL;
+$("#contact").href = "mailto:" + CONFIG.CONTACT_EMAIL;
+
+// Pré-sélection via le lien : ?logiciel=alti-vent
+const demande = new URLSearchParams(location.search).get("logiciel");
+if (demande && LOGICIELS[demande]) {
+  form.querySelector(`input[name=logiciel][value="${demande}"]`).checked = true;
+}
+
+// Déjà inscrit sur cet appareil : accès direct
+if (store.get("inscrit_outils_bois")) {
+  $("#back").style.display = "block";
+  form.style.display = "none";
+}
+$("#notme").addEventListener("click", () => {
+  store.del("inscrit_outils_bois");
+  $("#back").style.display = "none";
+  form.style.display = "block";
+});
+
+function erreur(texte, champ){
+  msg.className = "msg err"; msg.textContent = texte;
+  if (champ) champ.focus();
+}
+
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = form.elements;
+  const tel = f.telephone.value.trim();
+  if (!f.nom.value.trim())        return erreur("Merci d'indiquer votre nom.", f.nom);
+  if (!f.entreprise.value.trim()) return erreur("Merci d'indiquer votre entreprise.", f.entreprise);
+  if (!f.email.checkValidity() || !f.email.value.trim()) return erreur("L'adresse e-mail ne semble pas valide.", f.email);
+  if (tel.replace(/\D/g, "").length < 9) return erreur("Le numéro de téléphone semble incomplet.", f.telephone);
+  if (!f.consentement.checked)    return erreur("Merci de cocher la case d'accord pour continuer.", f.consentement);
+
+  const logiciel = f.logiciel.value;
+  const cible = LOGICIELS[logiciel];
+
+  // Robot détecté : on redirige sans enregistrer
+  if (f.site_web.value) { location.href = cible; return; }
+
+  btn.disabled = true;
+  msg.className = "msg ok"; msg.textContent = "Merci ! Ouverture de l'outil…";
+
+  const donnees = new URLSearchParams({
+    nom: f.nom.value.trim(),
+    entreprise: f.entreprise.value.trim(),
+    email: f.email.value.trim(),
+    telephone: tel,
+    logiciel,
+    newsletter: f.newsletter.checked ? "oui" : "non",
+    consentement: "oui",
+    origine: document.referrer || "direct",
+  });
+
+  if (CONFIG.SCRIPT_URL.startsWith("https://")) {
+    try {
+      // Envoi vers Google Sheets ; on n'attend pas plus de 5 s
+      await Promise.race([
+        fetch(CONFIG.SCRIPT_URL, { method: "POST", mode: "no-cors", body: donnees }),
+        new Promise((r) => setTimeout(r, 5000)),
+      ]);
+    } catch (e) { /* on laisse quand même accéder à l'outil */ }
+  }
+
+  store.set("inscrit_outils_bois", new Date().toISOString());
+  location.href = cible;
+});
+</script>
+</body>
+</html>
