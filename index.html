@@ -22,12 +22,13 @@
   header p{color:var(--muted);margin:0 0 24px}
   .tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wood)}
   .tools{display:grid;gap:12px;margin-bottom:24px}
-  @media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+  @media (min-width:640px){.tools{grid-template-columns:repeat(3,1fr)}}
+  .back a{white-space:nowrap}
   .tool{position:relative;display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
   .tool input{position:absolute;opacity:0;pointer-events:none}
   .tool:has(input:checked){border-color:var(--wood);background:var(--accent-bg)}
   .tool:has(input:focus-visible){outline:3px solid var(--wood);outline-offset:2px}
-  .tool h2{font-size:1.15rem;margin:0 0 4px}
+  .tool h2{font-size:1.15rem;margin:0 0 4px;padding-right:28px}
   .tool .sub{font-size:.85rem;color:var(--wood);font-weight:600;margin:0 0 8px}
   .tool p{margin:0;font-size:.92rem;color:var(--muted)}
   .tool .check{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
@@ -71,12 +72,13 @@
     <p class="hint" style="margin:0">Vous êtes déjà inscrit sur cet appareil. Accès direct :</p>
     <a href="https://toad35-framer.github.io/ombrage/">Ouvrir Ombrage</a>
     <a href="https://toad35-framer.github.io/alti-vent/">Ouvrir Alti-Vent</a>
+    <a href="https://toad35-framer.github.io/Debours_Ferme-Latine/">Ouvrir Débours Ferme latine</a>
     <button type="button" class="link" id="notme">Ce n'est pas moi, afficher le formulaire</button>
   </div>
 
   <form class="card" id="form" novalidate>
     <h3>1. Choisissez votre outil</h3>
-    <p class="hint">Vous pourrez revenir utiliser l'autre ensuite.</p>
+    <p class="hint">Vous pourrez revenir utiliser les autres ensuite.</p>
     <div class="tools">
       <label class="tool">
         <input type="radio" name="logiciel" value="ombrage" checked>
@@ -91,6 +93,13 @@
         <h2>Alti-Vent</h2>
         <p class="sub">Vent et relief · NF EN 1991-1-4</p>
         <p>Rosace orographique à partir du relief IGN : coefficient c₀(z) par direction de vent et proposition du cas Eurocode 1 (plat, colline, falaise…).</p>
+      </label>
+      <label class="tool">
+        <input type="radio" name="logiciel" value="debours-ferme-latine">
+        <span class="check" aria-hidden="true"></span>
+        <h2>Débours Ferme latine</h2>
+        <p class="sub">Tracé à l'épure · commande de bois</p>
+        <p>Épure d'une ferme latine à partir de la pente, de la maçonnerie et de la saillie. Débit optimisé des bois, plan A3 (PDF, DXF) et vue 3D.</p>
       </label>
     </div>
 
@@ -147,6 +156,7 @@ const CONFIG = {
 const LOGICIELS = {
   "ombrage":   "https://toad35-framer.github.io/ombrage/",
   "alti-vent": "https://toad35-framer.github.io/alti-vent/",
+  "debours-ferme-latine": "https://toad35-framer.github.io/Debours_Ferme-Latine/",
 };
 /* ========================================================= */
 
