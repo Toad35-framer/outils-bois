@@ -4,143 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outils construction bois</title>
-<meta name="description" content="Outils gratuits pour les professionnels de la charpente et de la construction bois.">
+<meta name="description" content="Outils gratuits et pédagogiques pour la charpente, la couverture et la construction bois : épures, débours, métrés et vérifications Eurocode.">
 <style>
   :root{
-    --bg:#f6f2ec; --card:#ffffff; --ink:#2b2420; --muted:#6b5f56; --line:#e2d8cc;
-    --wood:#8a5a2b; --wood-dark:#6d451f; --accent-bg:#f3e8da; --error:#b3261e; --ok:#2e7d32;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#1c1916; --card:#262220; --ink:#f1ebe4; --muted:#b8aca1; --line:#3a332d;
-      --wood:#d19a5f; --wood-dark:#e0ad75; --accent-bg:#332a22; --error:#ff8a80; --ok:#81c784; }
+    --bg:#fafaf7; --card:#fff; --ink:#1a1a1a; --muted:#5b6470; --line:#e0e0e0;
+    --navy:#1F4E79; --navy-dk:#163a5b; --navy-bg:#EAF1F8;
+    --wood:#b7793a; --wood-bg:#f6ece0;
+    --slate:#4a5d6e; --slate-bg:#e9eef2;
+    --green:#1D9E75; --green-bg:#EAF6F1;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-  header h1{font-size:1.7rem;line-height:1.2;margin:8px 0 8px}
-  header p{color:var(--muted);margin:0 0 24px}
-  .tag{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wood)}
-  .tools{display:grid;gap:12px;margin-bottom:24px}
-  @media (min-width:640px){.tools{grid-template-columns:repeat(3,1fr)}}
-  .back a{white-space:nowrap}
-  .tool{position:relative;display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}
-  .tool input{position:absolute;opacity:0;pointer-events:none}
-  .tool:has(input:checked){border-color:var(--wood);background:var(--accent-bg)}
-  .tool:has(input:focus-visible){outline:3px solid var(--wood);outline-offset:2px}
-  .tool h2{font-size:1.15rem;margin:0 0 4px;padding-right:28px}
-  .tool .sub{font-size:.85rem;color:var(--wood);font-weight:600;margin:0 0 8px}
-  .tool p{margin:0;font-size:.92rem;color:var(--muted)}
-  .tool .check{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
-  .tool:has(input:checked) .check{border-color:var(--wood);background:var(--wood);box-shadow:inset 0 0 0 4px var(--card)}
-  form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .card h3{margin:0 0 4px;font-size:1.1rem}
-  .card .hint{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+
+  /* ---------- Bandeau ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#163a5b 0%,#1F4E79 60%,#2a6396 100%);color:#fff}
+  .hero .in{position:relative;max-width:1040px;margin:0 auto;padding:40px 20px 56px}
+  .hero svg.epure{position:absolute;right:max(20px,calc(50% - 520px));top:50%;transform:translateY(-58%);width:440px;max-width:42%;opacity:.28}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand .logo{width:34px;height:34px;border-radius:8px;background:var(--wood);display:grid;place-items:center}
+  .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:28px 0 12px;max-width:620px}
+  .hero p{margin:0;max-width:560px;color:#d6e2ee;font-size:1.05rem}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;font-size:.88rem}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 56px}
+
+  /* ---------- Étapes ---------- */
+  .steps{display:flex;gap:10px;margin:-24px 0 28px;position:relative}
+  .steps div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;box-shadow:0 4px 14px rgba(20,40,60,.06)}
+  .steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem;margin-right:8px}
+
+  /* ---------- Filtres ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  .chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:600;color:var(--muted)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ---------- Familles ---------- */
+  .fam{margin-bottom:30px}
+  .fam-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .fam-h .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+  .fam-h h2{margin:0;font-size:1.2rem}
+  .fam-h p{margin:0;color:var(--muted);font-size:.9rem}
+  .fam.charpente .ic{background:var(--wood-bg);color:var(--wood)}
+  .fam.couverture .ic{background:var(--slate-bg);color:var(--slate)}
+  .fam.be .ic{background:var(--navy-bg);color:var(--navy)}
+
+  .tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .tool{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .tool:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,60,.10)}
+  .tool input{position:absolute;opacity:0}
+  .tool .vis{height:120px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+  .charpente .vis{background:linear-gradient(135deg,#fbf5ee,#f1e2cf);color:var(--wood)}
+  .couverture .vis{background:linear-gradient(135deg,#f3f6f8,#dde5eb);color:var(--slate)}
+  .be .vis{background:linear-gradient(135deg,#f3f7fb,#dde9f4);color:var(--navy)}
+  .tool .vis svg{height:88px;width:auto}
+  .tool .body{padding:14px 16px 16px}
+  .tool h3{margin:0 0 2px;font-size:1.1rem}
+  .tool .sub{margin:0 0 8px;font-size:.85rem;font-weight:600;color:var(--navy)}
+  .tool .desc{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:.75rem;padding:3px 8px;border-radius:6px;background:#f1f3f5;color:#3d4650}
+  .tags span.norm{background:var(--green-bg);color:#127a59}
+  .new{position:absolute;top:10px;left:10px;background:var(--wood);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+  .check{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid #c9cfd6;background:#fff}
+  .tool.sel{border-color:var(--navy);box-shadow:0 0 0 4px rgba(31,78,121,.12)}
+  .tool.sel .check{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 4px #fff}
+
+  /* ---------- Formulaire ---------- */
+  .formcard{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(20,40,60,.08)}
+  @media(min-width:860px){.formcard{grid-template-columns:320px 1fr}}
+  .formcard aside{background:var(--navy);color:#fff;padding:24px}
+  .formcard aside h3{margin:0 0 8px;font-size:1.15rem}
+  .formcard aside p{margin:0 0 16px;color:#d6e2ee;font-size:.92rem}
+  .picked{background:rgba(255,255,255,.1);border-radius:10px;padding:12px;font-size:.9rem}
+  .picked b{display:block;font-size:1.05rem}
+  .formcard form{padding:24px}
   .grid{display:grid;gap:14px}
-  @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  label.f{display:block;font-weight:600;font-size:.92rem}
-  label.f input{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:var(--ink);
-    background:var(--bg);border:1px solid var(--line);border-radius:8px}
-  label.f input:focus{outline:2px solid var(--wood);border-color:var(--wood)}
-  .opt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.92rem}
-  .opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--wood);flex:none}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  label.f{display:block;font-weight:600;font-size:.9rem}
+  label.f input{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#F2F7FB}
+  .opt{display:flex;gap:10px;margin-top:14px;font-size:.88rem;color:#333}
+  .opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy);flex:none}
+  button{margin-top:18px;width:100%;padding:14px;font:600 1.05rem system-ui,sans-serif;color:#fff;background:var(--wood);border:0;border-radius:10px}
+  .legal{margin-top:14px;font-size:.78rem;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 20px 40px}
+
+  @media(max-width:600px){
+    .steps{flex-direction:column;margin-top:-20px}
+    .tool .vis{height:84px}
+    .hero .in{padding:28px 18px 48px}
+    .hero svg.epure{max-width:90%;right:-30px;top:auto;bottom:40px;transform:none;opacity:.14}
+  }
+
+  /* ---------- Page finale ---------- */
+  .tool:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 4px rgba(31,78,121,.12)}
+  .tool:has(input:checked) .check{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 4px #fff}
+  .tool:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
+  .tool input{pointer-events:none}
+  .chip{cursor:pointer;font-family:inherit;margin:0;width:auto}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on:hover{color:#fff}
+  .fam[hidden]{display:none}
+  label.f input:focus{outline:2px solid var(--navy);border-color:var(--navy);background:#fff}
+  #go{cursor:pointer}
+  #go:hover{background:#9c6530}
+  #go:disabled{opacity:.6;cursor:wait}
   .hp{position:absolute;left:-9999px}
-  button{margin-top:18px;width:100%;padding:14px;font-family:inherit;font-weight:600;font-size:1.05rem;color:#fff;
-    background:var(--wood);border:0;border-radius:10px;cursor:pointer}
-  button:hover{background:var(--wood-dark)}
-  button:disabled{opacity:.6;cursor:wait}
   .msg{margin-top:12px;font-size:.92rem;min-height:1.2em}
-  .msg.err{color:var(--error)} .msg.ok{color:var(--ok)}
-  .legal{margin-top:20px;font-size:.8rem;color:var(--muted)}
+  .msg.err{color:#b3261e} .msg.ok{color:#1D9E75}
   .legal a{color:inherit}
   .back{display:none;margin-bottom:24px}
-  .back a{display:inline-block;margin:8px 8px 0 0;padding:10px 14px;border-radius:8px;background:var(--wood);color:#fff;text-decoration:none;font-weight:600}
-  .back button.link{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;font-size:.85rem;display:block;margin-top:10px}
+  .back .links{padding:24px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  .back .links a{padding:10px 14px;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}
+  .back .links a:hover{background:var(--navy-dk)}
+  .back button.link{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;font-size:.85rem;flex-basis:100%;margin-top:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="tag">Outils gratuits · construction bois</span>
-    <h1>Outils gratuits pour les professionnels de la charpente et de la construction bois.</h1>
-    <p>Conçus par Jean Pineau, formateur en construction bois. Laissez vos coordonnées une seule fois, puis accédez librement à l'outil.</p>
-  </header>
 
-  <!-- Visiteur déjà inscrit sur cet appareil -->
-  <div class="card back" id="back">
-    <h3>Bon retour !</h3>
-    <p class="hint" style="margin:0">Vous êtes déjà inscrit sur cet appareil. Accès direct :</p>
-    <a href="https://toad35-framer.github.io/ombrage/">Ouvrir Ombrage</a>
-    <a href="https://toad35-framer.github.io/alti-vent/">Ouvrir Alti-Vent</a>
-    <a href="https://toad35-framer.github.io/Debours_Ferme-Latine/">Ouvrir Débours Ferme latine</a>
-    <button type="button" class="link" id="notme">Ce n'est pas moi, afficher le formulaire</button>
+<header class="hero">
+  <svg aria-hidden="true" class="epure" viewBox="0 0 560 270" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- épure de ferme latine : arbalétriers, entrait, poinçon, contrefiches du pied du poinçon au milieu des arbalétriers -->
+    <path d="M20 230 L280 30 L540 230 Z" stroke-width="3"/>
+    <path d="M44 230 L280 48 L516 230" stroke-width="1.2" opacity=".7"/>
+    <path d="M20 230 V242 H540 V230" stroke-width="1.5"/>
+    <path d="M272 34 V242 M288 34 V242" stroke-width="2"/>
+    <path d="M272 230 L150 130 M288 230 L410 130" stroke-width="2.6"/>
+    <path d="M280 10 V262" stroke-dasharray="10 4 2 4" stroke-width="1"/>
+    <path d="M20 256 H540 M20 250 V262 M280 250 V262 M540 250 V262" stroke-width="1"/>
+    <path d="M70 230 A50 50 0 0 0 60 199" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <circle cx="150" cy="130" r="4"/><circle cx="410" cy="130" r="4"/><circle cx="280" cy="236" r="4"/>
+  </svg>
+  <div class="in">
+    <div class="brand"><span class="logo">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 20 L12 4 L22 20 Z M6 20 L12 11 L18 20"/></svg>
+    </span>Outils construction bois</div>
+    <h1>Des outils gratuits et pédagogiques, pour l'atelier, le chantier et le bureau d'études</h1>
+    <p>Épures, débours, métrés couverture et vérifications Eurocode. Inscrivez-vous une seule fois, puis utilisez tous les outils librement.</p>
+    <div class="stats"><span>6 logiciels</span><span>100 % gratuit</span><span>Sur ordinateur et mobile</span><span>Exports PDF · DXF · Word</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="steps">
+    <div><b>1</b>Choisissez un outil</div>
+    <div><b>2</b>Laissez vos coordonnées (1 min)</div>
+    <div><b>3</b>Accès libre à tous les outils</div>
   </div>
 
-  <form class="card" id="form" novalidate>
-    <h3>1. Choisissez votre outil</h3>
-    <p class="hint">Vous pourrez revenir utiliser les autres ensuite.</p>
+  <div class="filters" role="group" aria-label="Filtrer par métier">
+    <button type="button" class="chip on" data-f="tous" aria-pressed="true">Tous</button>
+    <button type="button" class="chip" data-f="charpente" aria-pressed="false">Charpente</button>
+    <button type="button" class="chip" data-f="couverture" aria-pressed="false">Couverture</button>
+    <button type="button" class="chip" data-f="be" aria-pressed="false">Bureau d'études</button>
+  </div>
+
+  <!-- ======== CHARPENTE ======== -->
+  <section class="fam charpente" data-fam="charpente">
+    <div class="fam-h">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20 L12 4 L22 20 Z M12 4 V20"/></svg></span>
+      <div><h2 id="h-charpente">Métré, tracé et taille</h2><p>De l'épure à la commande de bois</p></div>
+    </div>
     <div class="tools">
-      <label class="tool">
-        <input type="radio" name="logiciel" value="ombrage" checked>
-        <span class="check" aria-hidden="true"></span>
-        <h2>Ombrage</h2>
-        <p class="sub">Brise-soleil à lames</p>
-        <p>Course du soleil et ombre portée sur la fenêtre, heure par heure. Bilan été / hiver et alertes de durabilité selon le matériau (bois, alu, acier).</p>
+      <label class="tool"><input type="radio" name="logiciel" value="debours-ferme-latine" form="form" checked><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 62 L60 8 L115 62 Z M60 8 V62 M60 62 L32.5 35 M60 62 L87.5 35"/></svg></div>
+        <div class="body"><h3>Débours Ferme latine</h3><p class="sub">Épure · débit des bois</p>
+          <p class="desc">Tracé à l'épure à partir de la pente, de la maçonnerie et de la saillie. Débit optimisé, plan A3, vue 3D.</p>
+          <div class="tags"><span>3D</span><span>PDF · DXF</span><span>Commande bois</span></div></div>
       </label>
-      <label class="tool">
-        <input type="radio" name="logiciel" value="alti-vent">
-        <span class="check" aria-hidden="true"></span>
-        <h2>Alti-Vent</h2>
-        <p class="sub">Vent et relief · NF EN 1991-1-4</p>
-        <p>Rosace orographique à partir du relief IGN : coefficient c₀(z) par direction de vent et proposition du cas Eurocode 1 (plat, colline, falaise…).</p>
-      </label>
-      <label class="tool">
-        <input type="radio" name="logiciel" value="debours-ferme-latine">
-        <span class="check" aria-hidden="true"></span>
-        <h2>Débours Ferme latine</h2>
-        <p class="sub">Tracé à l'épure · commande de bois</p>
-        <p>Épure d'une ferme latine à partir de la pente, de la maçonnerie et de la saillie. Débit optimisé des bois, plan A3 (PDF, DXF) et vue 3D.</p>
+      <label class="tool"><input type="radio" name="logiciel" value="debours-ferme-blochet" form="form"><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="130" height="74" viewBox="0 0 120 72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7.0 57.7 L59.0 5.7 M59.0 5.7 L111.0 57.7 M59.0 5.7 L59.0 28.9 M35.0 27.3 L83.0 27.3 M8.6 55.6 L26.2 55.6 M18.7 70.0 L31.0 33.7 M16.3 70.0 L22.2 70.0 M109.4 55.6 L91.8 55.6 M99.3 70.0 L87.0 33.7 M101.7 70.0 L95.8 70.0"/><g stroke-width="1.4"><rect x="11.0" y="55.6" width="3.2" height="14.4"/> <rect x="103.8" y="55.6" width="3.2" height="14.4"/></g><path d="M9.4 70.0 H108.6" stroke-width="1.4" stroke-dasharray="3 3"/></svg></div>
+        <div class="body"><h3>Débours Ferme sur blochet</h3><p class="sub">Comble habitable · épure</p>
+          <p class="desc">Ferme sur blochet avec hauteur habitable, fenêtres de toit et contre-chevronnage. Débit, plan A3 et export 3D.</p>
+          <div class="tags"><span>3D · glTF / STL</span><span>PDF · DXF</span><span>Commande bois</span></div></div>
       </label>
     </div>
+  </section>
 
-    <h3>2. Vos coordonnées</h3>
-    <p class="hint">Quatre champs, moins d'une minute.</p>
-    <div class="grid">
-      <label class="f">Nom et prénom
-        <input name="nom" autocomplete="name" required maxlength="100">
-      </label>
-      <label class="f">Entreprise
-        <input name="entreprise" autocomplete="organization" required maxlength="120">
-      </label>
-      <label class="f">E-mail professionnel
-        <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150">
-      </label>
-      <label class="f">Téléphone
-        <input name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+  <!-- ======== COUVERTURE ======== -->
+  <section class="fam couverture" data-fam="couverture">
+    <div class="fam-h">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 L12 5 L21 12 M5 15 H19 M7 18 H17"/></svg></span>
+      <div><h2>Couverture · métré</h2><p>Du plan au quantitatif couvreur</p></div>
+    </div>
+    <div class="tools">
+      <label class="tool"><input type="radio" name="logiciel" value="debours-toiture" form="form"><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="130" height="70" viewBox="0 0 130 70" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 60 L40 20 H90 L120 60 Z M40 20 L55 40 H75 L90 20 M55 40 L10 60 M75 40 L120 60"/></svg></div>
+        <div class="body"><h3>Débours toiture</h3><p class="sub">Raccord de comble · ardoise</p>
+          <p class="desc">Plan mis à l'échelle, toitures en 3D, longueurs d'arêtes, surfaces, sous-toiture, ardoise naturelle et accessoires.</p>
+          <div class="tags"><span class="norm">NF DTU 40.11 · 40.29</span><span>Import plan / photo</span><span>3D</span></div></div>
       </label>
     </div>
-    <!-- Champ piège anti-robots : invisible pour les humains -->
-    <label class="hp" aria-hidden="true">Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label>
+  </section>
 
-    <label class="opt">
-      <input type="checkbox" name="consentement" required>
-      <span>J'accepte que mes coordonnées soient utilisées pour être recontacté au sujet des outils et des formations en construction bois. <strong>(obligatoire)</strong></span>
-    </label>
-    <label class="opt">
-      <input type="checkbox" name="newsletter">
-      <span>Je souhaite recevoir les nouveautés : mises à jour des outils, nouveaux logiciels, actualités de la formation. (facultatif)</span>
-    </label>
+  <!-- ======== BUREAU D'ÉTUDES ======== -->
+  <section class="fam be" data-fam="be">
+    <div class="fam-h">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15 L11 10 L14 13 L17 8"/></svg></span>
+      <div><h2>Bureau d'études · vérifications</h2><p>Normes, Eurocodes et pré-dimensionnement</p></div>
+    </div>
+    <div class="tools">
+      <label class="tool"><input type="radio" name="logiciel" value="verif-assemblages" form="form"><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.0 50.0 L65.1 50.0 L84.1 56.0 L86.0 50.0 L116.0 50.0 V65.0 H2.0"/><path d="M25.4 7.6 L86.0 50.0 M84.1 56.0 L65.1 50.0 L56.4 50.0 L15.6 21.5"/><path d="M84.1 56.0 L116.0 56.0" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M39.8 7.9 L80.8 36.6 M74.8 35.6 L80.8 36.6 L77.8 31.3" stroke="#b7793a"/></svg></div>
+        <div class="body"><h3>Vérif' Assemblages</h3><p class="sub">Assemblages bois · Eurocode 5</p>
+          <p class="desc">Embrèvement, tenon-mortaise, tiges, renforts de poutres. 3D, essai de chargement et récapitulatif.</p>
+          <div class="tags"><span class="norm">Guides CODIFAB</span><span>3D</span><span>PDF · Word</span></div></div>
+      </label>
+      <label class="tool"><input type="radio" name="logiciel" value="alti-vent" form="form"><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 62 Q40 60 60 30 T115 20 M15 20 H45 M15 30 H55 M15 40 H40"/></svg></div>
+        <div class="body"><h3>Alti-Vent</h3><p class="sub">Vent et relief</p>
+          <p class="desc">Rosace orographique depuis le relief IGN : coefficient c₀(z) par direction et cas Eurocode 1 proposé.</p>
+          <div class="tags"><span class="norm">NF EN 1991-1-4</span><span>Relief IGN</span></div></div>
+      </label>
+      <label class="tool"><input type="radio" name="logiciel" value="ombrage" form="form"><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="25" cy="20" r="10"/><path d="M60 10 V62 M60 18 H100 M60 30 H100 M60 42 H100 M60 54 H100 M35 28 L95 62"/></svg></div>
+        <div class="body"><h3>Ombrage</h3><p class="sub">Brise-soleil à lames</p>
+          <p class="desc">Course du soleil et ombre portée heure par heure. Bilan été / hiver et alertes de durabilité selon le matériau.</p>
+          <div class="tags"><span>Bois · alu · acier</span><span>Été / hiver</span></div></div>
+      </label>
+    </div>
+  </section>
 
-    <button type="submit" id="go">Accéder à l'outil</button>
-    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <!-- ======== RETOUR D'UN VISITEUR DÉJÀ INSCRIT ======== -->
+  <div class="formcard back" id="back">
+    <aside>
+      <h3>Bon retour !</h3>
+      <p>Vous êtes déjà inscrit sur cet appareil : accès direct à tous les outils.</p>
+    </aside>
+    <div class="links">
+      <a href="https://toad35-framer.github.io/Debours_Ferme-Latine/">Débours Ferme latine</a>
+      <a href="https://toad35-framer.github.io/Debours_Ferme-blochet-/">Débours Ferme sur blochet</a>
+      <a href="https://toad35-framer.github.io/D-bours-toiture/">Débours toiture</a>
+      <a href="https://toad35-framer.github.io/V-rif-Assemblages-/">Vérif' Assemblages</a>
+      <a href="https://toad35-framer.github.io/alti-vent/">Alti-Vent</a>
+      <a href="https://toad35-framer.github.io/ombrage/">Ombrage</a>
+      <button type="button" class="link" id="notme">Ce n'est pas moi, afficher le formulaire</button>
+    </div>
+  </div>
 
-    <p class="legal">
-      Vos données sont conservées par <span id="org">le centre de formation</span> uniquement pour vous recontacter. Elles ne sont ni vendues ni cédées.
-      Vous pouvez demander leur consultation ou leur suppression à tout moment en écrivant à <a id="contact" href="#">l'adresse de contact</a>.
-    </p>
-  </form>
+  <!-- ======== FORMULAIRE (mêmes champs qu'avant : la Google Sheet ne change pas) ======== -->
+  <div class="formcard" id="formcard">
+    <aside>
+      <h3>Accédez à l'outil</h3>
+      <p>Une seule inscription sur cet appareil : vous reviendrez ensuite directement aux autres outils.</p>
+      <div class="picked">Outil choisi<b id="picked">Débours Ferme latine</b></div>
+    </aside>
+    <form id="form" novalidate>
+      <div class="grid">
+        <label class="f">Nom et prénom
+          <input name="nom" autocomplete="name" required maxlength="100">
+        </label>
+        <label class="f">Entreprise
+          <input name="entreprise" autocomplete="organization" required maxlength="120">
+        </label>
+        <label class="f">E-mail professionnel
+          <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150">
+        </label>
+        <label class="f">Téléphone
+          <input name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+        </label>
+      </div>
+      <!-- Champ piège anti-robots : invisible pour les humains -->
+      <label class="hp" aria-hidden="true">Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label>
+
+      <label class="opt">
+        <input type="checkbox" name="consentement" required>
+        <span>J'accepte que mes coordonnées soient utilisées pour être recontacté au sujet des outils et des formations en construction bois. <strong>(obligatoire)</strong></span>
+      </label>
+      <label class="opt">
+        <input type="checkbox" name="newsletter">
+        <span>Je souhaite recevoir les nouveautés : mises à jour des outils, nouveaux logiciels, actualités de la formation. (facultatif)</span>
+      </label>
+
+      <button type="submit" id="go">Accéder à l'outil</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+      <p class="legal">
+        Vos données sont conservées par <span id="org">le centre de formation</span> uniquement pour vous recontacter. Elles ne sont ni vendues ni cédées.
+        Vous pouvez demander leur consultation ou leur suppression à tout moment en écrivant à <a id="contact" href="#">l'adresse de contact</a>.
+      </p>
+    </form>
+  </div>
 </div>
-
+<footer>Conçu par Jean Pineau, formateur en construction bois</footer>
 <script>
 /* =========================================================
    RÉGLAGES : les seules lignes à modifier
@@ -157,11 +304,14 @@ const LOGICIELS = {
   "ombrage":   "https://toad35-framer.github.io/ombrage/",
   "alti-vent": "https://toad35-framer.github.io/alti-vent/",
   "debours-ferme-latine": "https://toad35-framer.github.io/Debours_Ferme-Latine/",
+  "debours-ferme-blochet": "https://toad35-framer.github.io/Debours_Ferme-blochet-/",
+  "debours-toiture": "https://toad35-framer.github.io/D-bours-toiture/",
+  "verif-assemblages": "https://toad35-framer.github.io/V-rif-Assemblages-/",
 };
 /* ========================================================= */
 
 const $ = (s) => document.querySelector(s);
-const form = $("#form"), msg = $("#msg"), btn = $("#go");
+const form = $("#form"), card = $("#formcard"), msg = $("#msg"), btn = $("#go");
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
@@ -175,18 +325,36 @@ $("#contact").href = "mailto:" + CONFIG.CONTACT_EMAIL;
 // Pré-sélection via le lien : ?logiciel=alti-vent
 const demande = new URLSearchParams(location.search).get("logiciel");
 if (demande && LOGICIELS[demande]) {
-  form.querySelector(`input[name=logiciel][value="${demande}"]`).checked = true;
+  document.querySelector(`input[name=logiciel][value="${demande}"]`).checked = true;
 }
+
+// Nom de l'outil choisi, rappelé à côté du formulaire
+function majChoix(){
+  const r = document.querySelector("input[name=logiciel]:checked");
+  if (r) $("#picked").textContent = r.closest(".tool").querySelector("h3").textContent;
+}
+document.querySelectorAll("input[name=logiciel]").forEach((r) => r.addEventListener("change", () => {
+  majChoix();
+  // Visiteur déjà inscrit : un clic sur une carte ouvre directement l'outil
+  if (store.get("inscrit_outils_bois") && card.style.display === "none") location.href = LOGICIELS[r.value];
+}));
+majChoix();
+
+// Filtres par métier
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach((x) => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", x === c); });
+  document.querySelectorAll(".fam").forEach((s) => { s.hidden = c.dataset.f !== "tous" && s.dataset.fam !== c.dataset.f; });
+}));
 
 // Déjà inscrit sur cet appareil : accès direct
 if (store.get("inscrit_outils_bois")) {
-  $("#back").style.display = "block";
-  form.style.display = "none";
+  $("#back").style.display = "grid";
+  card.style.display = "none";
 }
 $("#notme").addEventListener("click", () => {
   store.del("inscrit_outils_bois");
   $("#back").style.display = "none";
-  form.style.display = "block";
+  card.style.display = "";
 });
 
 function erreur(texte, champ){
