@@ -48,6 +48,7 @@
   .fam-h p{margin:0;color:var(--muted);font-size:.9rem}
   .fam.charpente .ic{background:var(--wood-bg);color:var(--wood)}
   .fam.couverture .ic{background:var(--slate-bg);color:var(--slate)}
+  .fam.peda .ic{background:var(--green-bg);color:var(--green)}
   .fam.be .ic{background:var(--navy-bg);color:var(--navy)}
 
   .tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -57,6 +58,7 @@
   .tool .vis{height:120px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
   .charpente .vis{background:linear-gradient(135deg,#fbf5ee,#f1e2cf);color:var(--wood)}
   .couverture .vis{background:linear-gradient(135deg,#f3f6f8,#dde5eb);color:var(--slate)}
+  .peda .vis{background:linear-gradient(135deg,#f1f9f5,#d8efe5);color:#17694f}
   .be .vis{background:linear-gradient(135deg,#f3f7fb,#dde9f4);color:var(--navy)}
   .tool .vis svg{height:88px;width:auto}
   .tool .body{padding:14px 16px 16px}
@@ -141,8 +143,8 @@
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 20 L12 4 L22 20 Z M6 20 L12 11 L18 20"/></svg>
     </span>Outils construction bois</div>
     <h1>Des outils gratuits et pédagogiques, pour l'atelier, le chantier et le bureau d'études</h1>
-    <p>Épures, débours, métrés couverture et vérifications Eurocode. Inscrivez-vous une seule fois, puis utilisez tous les outils librement.</p>
-    <div class="stats"><span>6 logiciels</span><span>100 % gratuit</span><span>Sur ordinateur et mobile</span><span>Exports PDF · DXF · Word</span></div>
+    <p>Simulation de stabilité, épures, débours, métrés couverture et vérifications Eurocode. Inscrivez-vous une seule fois, puis utilisez tous les outils librement.</p>
+    <div class="stats"><span>7 logiciels</span><span>100 % gratuit</span><span>Sur ordinateur et mobile</span><span>Exports PDF · DXF · Word</span></div>
   </div>
 </header>
 
@@ -155,10 +157,27 @@
 
   <div class="filters" role="group" aria-label="Filtrer par métier">
     <button type="button" class="chip on" data-f="tous" aria-pressed="true">Tous</button>
+    <button type="button" class="chip" data-f="peda" aria-pressed="false">Pédagogie</button>
     <button type="button" class="chip" data-f="charpente" aria-pressed="false">Charpente</button>
     <button type="button" class="chip" data-f="couverture" aria-pressed="false">Couverture</button>
     <button type="button" class="chip" data-f="be" aria-pressed="false">Bureau d'études</button>
   </div>
+
+  <!-- ======== OUTILS PÉDAGOGIQUES ======== -->
+  <section class="fam peda" data-fam="peda">
+    <div class="fam-h">
+      <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 20 V10 H19 V20 M5 10 L12 4 L19 10 M5 20 L19 10"/></svg></span>
+      <div><h2>Outils pédagogiques · comprendre la structure</h2><p>Manipuler pour comprendre, avant de calculer</p></div>
+    </div>
+    <div class="tools">
+      <label class="tool"><input type="radio" name="logiciel" value="simul-stabilite" form="form" checked><span class="check" aria-hidden="true"></span>
+        <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 64 L24 38 L39 26 L54 38 L54 64 M24 38 H54 M74 50 L74 24 L89 12 L104 24 L104 50 M74 24 H104 M24 38 L74 24 M39 26 L89 12 M54 38 L104 24 M54 64 L104 50"/><path d="M24 64 L74 50" stroke-width="1.4" stroke-dasharray="3 2.5"/><path d="M54 64 L104 24 M54 38 L104 50" stroke="#b7793a" stroke-width="2.2"/><path d="M3 42 H16 M12 39 L16 42 L12 45 M3 51 H16 M12 48 L16 51 L12 54 M3 60 H16 M12 57 L16 60 L12 63" stroke-width="1.8"/></svg></div>
+        <div class="body"><h3>Simul' Stabilité</h3><p class="sub">Contreventement · vent · séisme</p>
+          <p class="desc">Bâtiment filaire en 3D à pousser à la souris, à trianguler et à exposer au vent ou au séisme, jusqu'à la rupture. Missions guidées.</p>
+          <div class="tags"><span>3D</span><span class="norm">Vent Eurocode 1</span><span>18 missions</span></div></div>
+      </label>
+    </div>
+  </section>
 
   <!-- ======== CHARPENTE ======== -->
   <section class="fam charpente" data-fam="charpente">
@@ -167,7 +186,7 @@
       <div><h2 id="h-charpente">Métré, tracé et taille</h2><p>De l'épure à la commande de bois</p></div>
     </div>
     <div class="tools">
-      <label class="tool"><input type="radio" name="logiciel" value="debours-ferme-latine" form="form" checked><span class="check" aria-hidden="true"></span>
+      <label class="tool"><input type="radio" name="logiciel" value="debours-ferme-latine" form="form"><span class="check" aria-hidden="true"></span>
         <div class="vis"><svg aria-hidden="true" width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 62 L60 8 L115 62 Z M60 8 V62 M60 62 L32.5 35 M60 62 L87.5 35"/></svg></div>
         <div class="body"><h3>Débours Ferme latine</h3><p class="sub">Épure · débit des bois</p>
           <p class="desc">Tracé à l'épure à partir de la pente, de la maçonnerie et de la saillie. Débit optimisé, plan A3, vue 3D.</p>
@@ -233,6 +252,7 @@
       <p>Vous êtes déjà inscrit sur cet appareil : accès direct à tous les outils.</p>
     </aside>
     <div class="links">
+      <a href="https://toad35-framer.github.io/Stabilite/">Simul' Stabilité</a>
       <a href="https://toad35-framer.github.io/Debours_Ferme-Latine/">Débours Ferme latine</a>
       <a href="https://toad35-framer.github.io/Debours_Ferme-blochet-/">Débours Ferme sur blochet</a>
       <a href="https://toad35-framer.github.io/D-bours-toiture/">Débours toiture</a>
@@ -248,7 +268,7 @@
     <aside>
       <h3>Accédez à l'outil</h3>
       <p>Une seule inscription sur cet appareil : vous reviendrez ensuite directement aux autres outils.</p>
-      <div class="picked">Outil choisi<b id="picked">Débours Ferme latine</b></div>
+      <div class="picked">Outil choisi<b id="picked">Simul' Stabilité</b></div>
     </aside>
     <form id="form" novalidate>
       <div class="grid">
@@ -301,6 +321,7 @@ const CONFIG = {
   CONTACT_EMAIL: "charpente35@gmail.com",
 };
 const LOGICIELS = {
+  "simul-stabilite": "https://toad35-framer.github.io/Stabilite/",
   "ombrage":   "https://toad35-framer.github.io/ombrage/",
   "alti-vent": "https://toad35-framer.github.io/alti-vent/",
   "debours-ferme-latine": "https://toad35-framer.github.io/Debours_Ferme-Latine/",
